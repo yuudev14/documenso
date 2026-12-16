@@ -1,0 +1,55 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "remix": {
+      "root": "apps/remix",
+      "framework": "react-router"
+    },
+    "docs": {
+      "root": "apps/docs",
+      "framework": "nextjs"
+    },
+    "openpage-api": {
+      "root": "apps/openpage-api",
+      "framework": "nextjs"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/docs",
+      "destination": {
+        "service": "docs"
+      }
+    },
+    {
+      "source": "/docs/(.*)",
+      "destination": {
+        "service": "docs"
+      }
+    },
+    {
+      "source": "/api/search",
+      "destination": {
+        "service": "docs"
+      }
+    },
+    {
+      "source": "/og/docs/(.*)",
+      "destination": {
+        "service": "docs"
+      }
+    },
+    {
+      "source": "/llms.mdx/(.*)",
+      "destination": {
+        "service": "docs"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "remix"
+      }
+    }
+  ]
+}
